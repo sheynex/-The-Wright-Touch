@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  
+  /* Brand override: Replace Blue with #FF6C30 */
+  --color-blue-50: #FFF3EF;
+  --color-blue-100: #FFE7E0;
+  --color-blue-200: #FFCFBF;
+  --color-blue-400: #FF9E85;
+  --color-blue-500: #FF7D5C;
+  --color-blue-600: #FF6C30;
+  --color-blue-700: #E55B25;
+
+  --color-primary: var(--color-blue-600);
+  --color-secondary: var(--color-slate-900);
+  --color-accent: var(--color-blue-50);
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-900 bg-white antialiased selection:bg-blue-600 selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 hover:bg-slate-300 transition-colors rounded-full;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
